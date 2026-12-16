@@ -1,0 +1,21 @@
+# Normalise line endings
+* text=auto eol=lf
+
+# Windows-only files need CRLF
+*.iss text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.exe binary
+*.dll binary
+*.zip binary
+
+# Keep GitHub language stats clean
+package-lock.json linguist-generated=true

@@ -1,0 +1,23 @@
+Scrcpy Wi-Fi Launcher
+Copyright 2026 Mehul Bhatia
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+This is an independent, unofficial project. It is not affiliated with or
+endorsed by Genymobile, the scrcpy authors, or Google.
+
+Third-party software (not stored in this repository, but included in the
+released .exe files or downloaded by the app):
+
+- scrcpy (https://github.com/Genymobile/scrcpy)
+  Copyright Genymobile and Romain Vimont. Apache License 2.0.
+- Android Debug Bridge (adb), part of Android SDK Platform-Tools
+  (https://developer.android.com/tools/releases/platform-tools)
+  Copyright The Android Open Source Project. Subject to the notices and
+  terms shipped by Google with Platform-Tools.
+- FFmpeg (https://ffmpeg.org), shipped with scrcpy. LGPL.
+- SDL (https://libsdl.org), shipped with scrcpy. zlib License.
+- libusb (https://libusb.info), shipped with scrcpy. LGPL 2.1.
+- Electron (https://www.electronjs.org). MIT License.
+
+"Android" is a trademark of Google LLC.

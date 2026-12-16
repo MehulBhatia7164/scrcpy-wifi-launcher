@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scrcpy Wi-Fi Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Scrcpy Wi-Fi</h1>
+    <nav>
+      <button class="tab active" data-tab="connect">Connect</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CONNECT -->
+    <section id="tab-connect">
+      <ol class="steps">
+        <li class="step" id="st-adb">
+          <div class="dot">1</div>
+          <div class="body">
+            <h2>Find adb</h2>
+            <p class="msg" id="adb-msg">Checking...</p>
+          </div>
+        </li>
+
+        <li class="step" id="st-scrcpy">
+          <div class="dot">2</div>
+          <div class="body">
+            <h2>Find scrcpy</h2>
+            <p class="msg" id="scrcpy-msg">Checking...</p>
+            <button class="ghost hidden" id="goto-settings">Install or update in Settings</button>
+          </div>
+        </li>
+
+        <li class="step" id="st-pair">
+          <div class="dot">3</div>
+          <div class="body">
+            <h2>Pair with your phone <span class="opt">optional</span></h2>
+            <p class="hint">On the phone: Developer options, Wireless debugging, Pair device with pairing code. Already paired? Skip this step.</p>
+            <div class="row">
+              <label>Pairing IP:port<input id="pair-addr" placeholder="192.168.1.25:37891" spellcheck="false" /></label>
+              <label class="narrow">Pairing code<input id="pair-code" placeholder="123456" maxlength="6" inputmode="numeric" /></label>
+              <button id="btn-pair">Pair</button>
+              <button class="ghost" id="btn-skip-pair">Already paired, skip</button>
+            </div>
+            <p class="msg" id="pair-msg"></p>
+          </div>
+        </li>
+
+        <li class="step" id="st-connect">
+          <div class="dot">4</div>
+          <div class="body">
+            <h2>Connect</h2>
+            <p class="hint">Type the phone IP. Right after enabling Wireless debugging, type IP:port from its main screen (not the pairing port): the app then switches the phone to port 5555, so next time the IP alone is enough.</p>
+            <div class="row">
+              <label>Phone IP (or IP:port)<input id="conn-addr" placeholder="192.168.1.25  or  192.168.1.25:42135" spellcheck="false" /></label>
+              <button id="btn-connect">Connect</button>
+            </div>
+            <p class="msg" id="conn-msg"></p>
+          </div>
+        </li>
+
+        <li class="step" id="st-launch">
+          <div class="dot">5</div>
+          <div class="body">
+            <h2>Start mirroring</h2>
+            <details>
+              <summary>Options</summary>
+              <div class="row opts">
+                <label class="narrow">Max size (px)<input id="o-size" placeholder="1024" inputmode="numeric" /></label>
+                <label class="narrow">Bit rate (Mbps)<input id="o-rate" placeholder="8" inputmode="numeric" /></label>
+              </div>
+              <div class="checks">
+                <label><input type="checkbox" id="o-off" /> Turn phone screen off</label>
+                <label><input type="checkbox" id="o-awake" /> Keep phone awake</label>
+                <label><input type="checkbox" id="o-noaudio" /> No audio</label>
+              </div>
+            </details>
+            <div class="checks unlock">
+              <label><input type="checkbox" id="o-unlock" /> Phone is locked: unlock it with my PIN first</label>
+            </div>
+            <div id="unlock-opts" class="hidden">
+              <div class="row pin">
+                <label class="narrow">Phone PIN<input id="o-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="8923" /></label>
+                <button id="btn-unlock" class="unlock-btn" disabled>Unlock phone</button>
+                <p class="hint">Swipes up and types this PIN before scrcpy opens. It is never saved.</p>
+              </div>
+              <div class="checks unlock">
+                <label><input type="checkbox" id="o-wakeoff" checked /> Only wake the screen if it is off</label>
+              </div>
+              <p class="msg" id="unlock-msg"></p>
+            </div>
+            <div class="row">
+              <button id="btn-launch" class="primary">Start scrcpy</button>
+              <button id="btn-stop" class="ghost hidden">Stop</button>
+            </div>
+            <p class="msg" id="launch-msg"></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="log-wrap">
+        <div class="log-head"><span>Output</span><button class="link" id="clear-log">Clear</button></div>
+        <pre id="log" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h2>scrcpy folder</h2>
+        <p class="hint">The folder that contains adb.exe and scrcpy.exe. Point this at your existing scrcpy folder, or leave the default and install below.</p>
+        <div class="row">
+          <input id="folder" readonly />
+          <button id="btn-pick">Browse</button>
+          <button class="ghost" id="btn-open">Open</button>
+        </div>
+        <p class="msg" id="folder-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>Updates</h2>
+        <p class="hint">Downloads the latest build from the official sources and copies it into the folder above. Updating scrcpy also replaces the adb that ships with it.</p>
+        <div class="row">
+          <button id="btn-upd-scrcpy">Update scrcpy</button>
+          <button id="btn-upd-adb" class="ghost">Update adb only</button>
+        </div>
+        <div class="bar hidden" id="bar"><div id="bar-fill"></div></div>
+        <p class="msg" id="upd-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

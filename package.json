@@ -1,0 +1,48 @@
+{
+  "name": "scrcpy-wifi-launcher",
+  "version": "1.0.0",
+  "description": "Connect to your Android phone over Wi-Fi and mirror it with scrcpy",
+  "author": "Mehul Bhatia",
+  "license": "Apache-2.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "predist": "node scripts/check-bundle.js",
+    "dist": "electron-builder --win portable",
+    "predist:dir": "node scripts/check-bundle.js",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.scrcpy.wifilauncher",
+    "productName": "Scrcpy Wi-Fi Launcher",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "scrcpy",
+        "to": "scrcpy",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "artifactName": "Scrcpy-WiFi-Launcher.exe",
+    "executableName": "Scrcpy-WiFi-Launcher"
+  }
+}
